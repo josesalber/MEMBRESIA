@@ -167,6 +167,9 @@ export function Instituciones() {
                     Estado
                   </th>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">
+                    Límite de estudiantes
+                  </th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">
                     Vencimiento
                   </th>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">
@@ -186,6 +189,13 @@ export function Instituciones() {
                     <td className="px-6 py-4 text-sm text-gray-600">{institucion.subdominio}</td>
                     <td className="px-6 py-4">
                       <StatusBadge estado={institucion.estado} />
+                    </td>
+                    <td className="px-6 py-4 text-sm text-gray-600">
+                      {institucion.maxEstudiantes == null ? (
+                        <span className="text-gray-400">Sin límite</span>
+                      ) : (
+                        institucion.maxEstudiantes
+                      )}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-600">
                       {formatDate(institucion.fechaVencimiento)}

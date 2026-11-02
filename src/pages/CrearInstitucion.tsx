@@ -21,6 +21,13 @@ const institucionSchema = z.object({
   subdominio: z.string().min(3, 'El subdominio debe tener al menos 3 caracteres'),
   backendUrl: z.string().url('URL inválida'),
   fechaVencimiento: z.string().min(1, 'La fecha de vencimiento es obligatoria'),
+  maxEstudiantes: z
+    .string()
+    .optional()
+    .refine(
+      (v) => !v || (Number.isInteger(Number(v)) && Number(v) >= 1),
+      'Debe ser un entero mayor o igual a 1'
+    ),
 });
 
 type InstitucionForm = z.infer<typeof institucionSchema>;
@@ -50,7 +57,11 @@ export function CrearInstitucion() {
   });
 
   const onSubmit = (data: InstitucionForm) => {
-    createMutation.mutate(data);
+    const { maxEstudiantes, ...rest } = data;
+    createMutation.mutate({
+      ...rest,
+      maxEstudiantes: maxEstudiantes ? Number(maxEstudiantes) : null,
+    });
   };
 
   return (
@@ -153,6 +164,26 @@ export function CrearInstitucion() {
             />
             {errors.fechaVencimiento && (
               <p className="text-red-500 text-sm mt-1">{errors.fechaVencimiento.message}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Límite de estudiantes
+            </label>
+            <input
+              {...register('maxEstudiantes')}
+              type="number"
+              min={1}
+              placeholder="Vacío = sin límite"
+              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all"
+            />
+            {errors.maxEstudiantes ? (
+              <p className="text-red-500 text-sm mt-1">{errors.maxEstudiantes.message}</p>
+            ) : (
+              <p className="text-gray-400 text-sm mt-1">
+                Déjalo vacío para no aplicar tope de estudiantes.
+              </p>
             )}
           </div>
         </div>

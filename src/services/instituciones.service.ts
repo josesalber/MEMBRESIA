@@ -22,6 +22,7 @@ export interface Institucion {
   estado: EstadoInstitucion;
   fechaVencimiento: string;
   fechaCreacion: string;
+  maxEstudiantes: number | null;
 }
 
 export interface CreateInstitucionDTO {
@@ -31,12 +32,17 @@ export interface CreateInstitucionDTO {
   subdominio: string;
   backendUrl: string;
   fechaVencimiento: string;
+  maxEstudiantes?: number | null;
 }
 
 export interface UpdateInstitucionDTO extends Partial<CreateInstitucionDTO> {}
 
 export interface RenovarInstitucionDTO {
   fechaVencimiento: string;
+}
+
+export interface LimiteEstudiantesDTO {
+  maxEstudiantes: number | null;
 }
 
 export const institucionesService = {
@@ -76,6 +82,17 @@ export const institucionesService = {
 
   renovar: async (id: number | string, data: RenovarInstitucionDTO): Promise<Institucion> => {
     const response = await axios.patch<Institucion>(`/api/instituciones/${id}/renovar`, data);
+    return response.data;
+  },
+
+  actualizarLimiteEstudiantes: async (
+    id: number | string,
+    data: LimiteEstudiantesDTO
+  ): Promise<Institucion> => {
+    const response = await axios.patch<Institucion>(
+      `/api/instituciones/${id}/limite-estudiantes`,
+      data
+    );
     return response.data;
   },
 };

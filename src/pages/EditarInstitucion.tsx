@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
-import { ArrowLeft, Save, RefreshCcw } from 'lucide-react';
+import { ArrowLeft, Save, RefreshCcw, Users } from 'lucide-react';
 import {
   institucionesService,
   UpdateInstitucionDTO,
@@ -13,7 +13,7 @@ import {
   tipoInstitucionLabel,
 } from '../services/instituciones.service';
 import { Loader } from '../components/Loader';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { getApiErrorMessage } from '../lib/apiError';
 import { licenciaService } from '../services/licencia.service';
 
@@ -80,6 +80,47 @@ export function EditarInstitucion() {
       toast.error(getApiErrorMessage(error, 'No se pudieron guardar los cambios'));
     },
   });
+
+  const [sinLimite, setSinLimite] = useState(false);
+  const [limiteValue, setLimiteValue] = useState('');
+
+  useEffect(() => {
+    if (institucion) {
+      if (institucion.maxEstudiantes == null) {
+        setSinLimite(true);
+        setLimiteValue('');
+      } else {
+        setSinLimite(false);
+        setLimiteValue(String(institucion.maxEstudiantes));
+      }
+    }
+  }, [institucion]);
+
+  const limiteMutation = useMutation({
+    mutationFn: (max: number | null) =>
+      institucionesService.actualizarLimiteEstudiantes(id!, { maxEstudiantes: max }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['instituciones'] });
+      queryClient.invalidateQueries({ queryKey: ['institucion', id] });
+      toast.success('Límite de estudiantes actualizado');
+    },
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, 'No se pudo actualizar el límite'));
+    },
+  });
+
+  const handleGuardarLimite = () => {
+    if (sinLimite) {
+      limiteMutation.mutate(null);
+      return;
+    }
+    const n = Number(limiteValue);
+    if (!limiteValue || !Number.isInteger(n) || n < 1) {
+      toast.error('El límite debe ser un entero mayor o igual a 1');
+      return;
+    }
+    limiteMutation.mutate(n);
+  };
 
   const renovarMutation = useMutation({
     mutationFn: (data: RenovarInstitucionDTO) => institucionesService.renovar(id!, data),
@@ -154,6 +195,62 @@ export function EditarInstitucion() {
           </div>
         </div>
       )}
+
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="p-2 rounded-xl bg-orange-50 text-orange-600">
+            <Users size={20} />
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900">Límite de estudiantes</h2>
+            <p className="text-sm text-gray-500">
+              Máximo de estudiantes activos que el colegio puede tener.
+            </p>
+          </div>
+        </div>
+
+        <label className="flex items-center gap-2 mb-4 text-sm text-gray-700">
+          <input
+            type="checkbox"
+            checked={sinLimite}
+            onChange={(e) => setSinLimite(e.target.checked)}
+            className="h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500"
+          />
+          Sin límite
+        </label>
+
+        <div className="flex flex-col md:flex-row gap-4 md:items-end">
+          <div className="flex-1">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Máximo de estudiantes
+            </label>
+            <input
+              type="number"
+              min={1}
+              value={limiteValue}
+              disabled={sinLimite}
+              onChange={(e) => setLimiteValue(e.target.value)}
+              placeholder="Ej: 300"
+              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all disabled:bg-gray-100 disabled:text-gray-400"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={handleGuardarLimite}
+            disabled={limiteMutation.isPending}
+            className="px-6 py-3 bg-orange-600 hover:bg-orange-700 disabled:bg-orange-300 text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2"
+          >
+            <Save size={20} />
+            {limiteMutation.isPending ? 'Guardando...' : 'Guardar límite'}
+          </button>
+        </div>
+
+        <p className="mt-3 text-sm text-gray-500">
+          Puedes poner un número menor a los estudiantes que el colegio ya tiene. No borra ni
+          desactiva a nadie; el colegio no podrá crear más estudiantes hasta quedar por debajo del
+          límite. El cambio se aplica de inmediato.
+        </p>
+      </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
