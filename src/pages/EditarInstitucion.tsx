@@ -166,7 +166,7 @@ export function EditarInstitucion() {
           <ArrowLeft size={24} />
         </button>
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Editar Institución</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Editar Institución</h1>
           <p className="text-gray-600">Actualiza la información de {institucion?.nombre}</p>
         </div>
       </div>
@@ -196,7 +196,7 @@ export function EditarInstitucion() {
         </div>
       )}
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-8">
         <div className="flex items-center gap-3 mb-4">
           <div className="p-2 rounded-xl bg-orange-50 text-orange-600">
             <Users size={20} />
@@ -252,7 +252,7 @@ export function EditarInstitucion() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+      <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-gray-700 mb-2">

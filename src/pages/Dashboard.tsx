@@ -38,11 +38,11 @@ export function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
         <p className="text-gray-600">Resumen general de instituciones</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-6">
         <StatCard title="Total Instituciones" value={total} icon={TrendingUp} color="orange" />
         <StatCard title="Instituciones Activas" value={activas} icon={Building2} color="green" />
         <StatCard title="Suspendidas" value={suspendidas} icon={AlertCircle} color="red" />
@@ -66,7 +66,7 @@ export function Dashboard() {
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full table-cards">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">
@@ -84,16 +84,16 @@ export function Dashboard() {
               <tbody className="divide-y divide-gray-200">
                 {instituciones.slice(0, 10).map((institucion: Institucion) => (
                   <tr key={institucion.id} className="hover:bg-orange-50 transition-colors">
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                    <td data-label="Nombre" className="px-6 py-4 text-sm font-medium text-gray-900">
                       {institucion.nombre}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td data-label="Tipo" className="px-6 py-4 text-sm text-gray-600">
                       {tipoInstitucionLabel[institucion.tipo]}
                     </td>
-                    <td className="px-6 py-4">
+                    <td data-label="Estado" className="px-6 py-4">
                       <StatusBadge estado={institucion.estado} />
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td data-label="Vencimiento" className="px-6 py-4 text-sm text-gray-600">
                       {formatDate(institucion.fechaVencimiento)}
                     </td>
                   </tr>

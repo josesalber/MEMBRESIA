@@ -74,12 +74,12 @@ export function CrearInstitucion() {
           <ArrowLeft size={24} />
         </button>
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Crear Institución</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Crear Institución</h1>
           <p className="text-gray-600">Registra una nueva institución en el sistema</p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+      <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -188,7 +188,7 @@ export function CrearInstitucion() {
           </div>
         </div>
 
-        <div className="flex gap-4 mt-8">
+        <div className="flex flex-col-reverse sm:flex-row gap-4 mt-8">
           <button
             type="button"
             onClick={() => navigate('/instituciones')}

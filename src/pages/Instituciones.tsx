@@ -106,9 +106,9 @@ export function Instituciones() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Instituciones</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Instituciones</h1>
           <p className="text-gray-600">Gestiona todas las instituciones registradas</p>
         </div>
         <button
@@ -120,7 +120,7 @@ export function Instituciones() {
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
+        <div className="p-4 sm:p-6 border-b border-gray-200">
           <div className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
             <input
@@ -153,7 +153,7 @@ export function Instituciones() {
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full table-cards">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">
@@ -180,31 +180,31 @@ export function Instituciones() {
               <tbody className="divide-y divide-gray-200">
                 {filteredInstituciones.map((institucion) => (
                   <tr key={institucion.id} className="hover:bg-orange-50 transition-colors">
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                    <td data-label="Nombre" className="px-6 py-4 text-sm font-medium text-gray-900">
                       {institucion.nombre}
                     </td>
-                      <td className="px-6 py-4 text-sm text-gray-600">
+                      <td data-label="Tipo" className="px-6 py-4 text-sm text-gray-600">
                         {tipoInstitucionLabel[institucion.tipo]}
                       </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{institucion.subdominio}</td>
-                    <td className="px-6 py-4">
+                    <td data-label="Subdominio" className="px-6 py-4 text-sm text-gray-600">{institucion.subdominio}</td>
+                    <td data-label="Estado" className="px-6 py-4">
                       <StatusBadge estado={institucion.estado} />
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td data-label="Límite" className="px-6 py-4 text-sm text-gray-600">
                       {institucion.maxEstudiantes == null ? (
                         <span className="text-gray-400">Sin límite</span>
                       ) : (
                         institucion.maxEstudiantes
                       )}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td data-label="Vencimiento" className="px-6 py-4 text-sm text-gray-600">
                       {formatDate(institucion.fechaVencimiento)}
                     </td>
-                    <td className="px-6 py-4">
+                    <td data-label="Acciones" className="px-6 py-4">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => navigate(`/instituciones/${institucion.id}/editar`)}
-                          className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-colors"
+                          className="p-3 md:p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-colors"
                           title="Editar"
                         >
                           <Edit size={18} />
@@ -218,7 +218,7 @@ export function Instituciones() {
                                 institucion,
                               })
                             }
-                            className="p-2 hover:bg-green-50 text-green-600 rounded-lg transition-colors"
+                            className="p-3 md:p-2 hover:bg-green-50 text-green-600 rounded-lg transition-colors"
                             title="Activar"
                           >
                             <Power size={18} />
@@ -233,7 +233,7 @@ export function Instituciones() {
                                 institucion,
                               })
                             }
-                            className="p-2 hover:bg-yellow-50 text-yellow-600 rounded-lg transition-colors"
+                            className="p-3 md:p-2 hover:bg-yellow-50 text-yellow-600 rounded-lg transition-colors"
                             title="Suspender"
                           >
                             <Ban size={18} />
@@ -247,7 +247,7 @@ export function Instituciones() {
                               institucion,
                             })
                           }
-                          className="p-2 hover:bg-red-50 text-red-600 rounded-lg transition-colors"
+                          className="p-3 md:p-2 hover:bg-red-50 text-red-600 rounded-lg transition-colors"
                           title="Eliminar"
                         >
                           <Trash2 size={18} />
