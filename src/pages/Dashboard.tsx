@@ -10,6 +10,7 @@ import { StatusBadge } from '../components/StatusBadge';
 import { Loader } from '../components/Loader';
 import { EmptyState } from '../components/EmptyState';
 import { useNavigate } from 'react-router';
+import { formatDate } from '../lib/date';
 
 export function Dashboard() {
   const navigate = useNavigate();
@@ -26,14 +27,6 @@ export function Dashboard() {
   const suspendidas = instituciones?.filter((i) => i.estado === 'SUSPENDIDO').length || 0;
   const vencidas = instituciones?.filter((i) => i.estado === 'VENCIDO').length || 0;
   const total = instituciones?.length || 0;
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('es-ES', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
-  };
 
   return (
     <div className="space-y-8">

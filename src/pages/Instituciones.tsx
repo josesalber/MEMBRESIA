@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
+import { formatDate } from '../lib/date';
 import { Search, Edit, Power, Ban, Trash2, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -91,14 +92,6 @@ export function Instituciones() {
       inst.tipo.toLowerCase().includes(searchTerm.toLowerCase()) ||
       inst.subdominio.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('es-ES', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
-  };
 
   if (isLoading) {
     return <Loader />;

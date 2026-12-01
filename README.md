@@ -59,11 +59,6 @@ La aplicación está configurada para conectarse a un backend REST. Asegúrate d
 - Respuesta incluye `apiKey` y `fechaCreacion`
 - `estado` usa valores `ACTIVO`, `SUSPENDIDO`, `VENCIDO`
 
-### Login demo
-
-- Email: `admin@backend.com`
-- Password: `admin123`
-
 ## 🎨 Paleta de Colores
 
 - Naranja Principal: `#F97316`
