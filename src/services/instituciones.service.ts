@@ -45,6 +45,12 @@ export interface LimiteEstudiantesDTO {
   maxEstudiantes: number | null;
 }
 
+export interface SubdominioDisponibleResponse {
+  subdominio: string;
+  disponible: boolean;
+  motivo?: 'OCUPADO' | 'RESERVADO' | 'FORMATO_INVALIDO' | null;
+}
+
 export const institucionesService = {
   getAll: async (): Promise<Institucion[]> => {
     const response = await axios.get<Institucion[]>('/api/instituciones');
@@ -92,6 +98,17 @@ export const institucionesService = {
     const response = await axios.patch<Institucion>(
       `/api/instituciones/${id}/limite-estudiantes`,
       data
+    );
+    return response.data;
+  },
+
+  verificarSubdominio: async (
+    subdominio: string,
+    excludeId?: number | string
+  ): Promise<SubdominioDisponibleResponse> => {
+    const response = await axios.get<SubdominioDisponibleResponse>(
+      `/api/instituciones/subdominio-disponible/${encodeURIComponent(subdominio)}`,
+      { params: excludeId != null ? { excludeId } : undefined }
     );
     return response.data;
   },
