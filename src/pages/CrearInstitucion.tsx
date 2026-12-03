@@ -11,6 +11,7 @@ import {
   CreateInstitucionDTO,
   TIPOS_INSTITUCION,
   tipoInstitucionLabel,
+  DEFAULT_BACKEND_URL,
 } from '../services/instituciones.service';
 import { getApiErrorMessage } from '../lib/apiError';
 import { slugifySubdominio, validarSubdominio } from '../lib/subdominio';
@@ -50,7 +51,7 @@ export function CrearInstitucion() {
     formState: { errors },
   } = useForm<InstitucionForm>({
     resolver: zodResolver(institucionSchema),
-    defaultValues: { subdominio: '' },
+    defaultValues: { subdominio: '', backendUrl: DEFAULT_BACKEND_URL },
   });
 
   // Si el usuario edita el subdominio a mano, dejamos de autogenerarlo desde el nombre.
@@ -218,8 +219,12 @@ export function CrearInstitucion() {
               placeholder="https://api.institucion.com"
               className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all"
             />
-            {errors.backendUrl && (
+            {errors.backendUrl ? (
               <p className="text-red-500 text-sm mt-1">{errors.backendUrl.message}</p>
+            ) : (
+              <p className="text-gray-400 text-sm mt-1">
+                Backend compartido por defecto. Cámbialo solo si el colegio usa uno propio.
+              </p>
             )}
           </div>
 

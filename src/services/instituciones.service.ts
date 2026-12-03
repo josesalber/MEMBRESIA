@@ -5,6 +5,12 @@ export type TipoInstitucion = 'COLEGIO' | 'INSTITUTO' | 'ACADEMIA';
 
 export const TIPOS_INSTITUCION: TipoInstitucion[] = ['COLEGIO', 'INSTITUTO', 'ACADEMIA'];
 
+// Backend compartido por defecto para colegios nuevos. Todos los colegios usan el
+// mismo backend; la separación es por institutionId. Se puede sobrescribir por colegio
+// (modelo de backend dedicado) o con VITE_DEFAULT_BACKEND_URL.
+export const DEFAULT_BACKEND_URL =
+  (import.meta.env.VITE_DEFAULT_BACKEND_URL as string | undefined) || 'https://api2.kuiweb.com';
+
 export const tipoInstitucionLabel: Record<TipoInstitucion, string> = {
   COLEGIO: 'Colegio',
   INSTITUTO: 'Instituto',
