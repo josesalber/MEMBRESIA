@@ -3,7 +3,13 @@ import axios from '../lib/axios';
 export type EstadoTicket = 'ABIERTO' | 'EN_PROCESO' | 'ESPERANDO_CLIENTE' | 'RESUELTO' | 'CERRADO';
 export type PrioridadTicket = 'BAJA' | 'MEDIA' | 'ALTA' | 'CRITICA';
 export type CategoriaTicket = 'ACCESO' | 'ACADEMICO' | 'PAGOS' | 'ERROR' | 'LICENCIA' | 'OTRO';
-export type OrigenTicket = 'LANDING' | 'CENTRAL';
+export type OrigenTicket = 'LANDING' | 'CENTRAL' | 'PLATAFORMA';
+
+export const origenTicketLabel: Record<OrigenTicket, string> = {
+  LANDING: 'Web (landing)',
+  CENTRAL: 'Central',
+  PLATAFORMA: 'Plataforma del colegio',
+};
 
 export const estadoTicketLabel: Record<EstadoTicket, string> = {
   ABIERTO: 'Abierto',
@@ -35,6 +41,8 @@ export interface MensajeTicket {
   mensaje: string;
   interno: boolean;
   fecha: string;
+  /** true = lo escribió el colegio desde la plataforma. */
+  deCliente?: boolean;
 }
 
 export interface Ticket {
@@ -51,6 +59,9 @@ export interface Ticket {
   telefono: string | null;
   institucion: string | null;
   institucionId: number | null;
+  /** Solo origen PLATAFORMA: rol de quien reporta y pantalla donde estaba. */
+  rol?: string | null;
+  pagina?: string | null;
   fechaCreacion: string;
   fechaActualizacion: string;
   mensajes?: MensajeTicket[];

@@ -252,6 +252,7 @@ export function Tickets() {
                         <p className="text-sm font-medium text-gray-900 break-words">{t.asunto}</p>
                         <p className="text-sm text-gray-500 break-words">
                           {t.codigo} · {t.institucion || t.nombre} ·{' '}
+                          {t.origen === 'PLATAFORMA' ? 'Plataforma · ' : ''}
                           {new Date(t.fechaActualizacion).toLocaleString('es-PE')}
                         </p>
                       </div>

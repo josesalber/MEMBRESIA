@@ -14,7 +14,7 @@ Base URL: `https://api.kuiweb.com`. JSON, UTF-8. Dates in ISO 8601 **with offset
 | `estado` | `ABIERTO`, `EN_PROCESO`, `ESPERANDO_CLIENTE`, `RESUELTO`, `CERRADO` |
 | `prioridad` | `BAJA`, `MEDIA`, `ALTA`, `CRITICA` |
 | `categoria` | `ACCESO`, `ACADEMICO`, `PAGOS`, `ERROR`, `LICENCIA`, `OTRO` |
-| `origen` | `LANDING`, `CENTRAL` |
+| `origen` | `LANDING`, `CENTRAL`, `PLATAFORMA` |
 
 ## 2. Data model
 
@@ -131,3 +131,17 @@ Rules:
 4. Admin endpoints without token return `401` or `403`.
 5. An internal note sends no email.
 6. Deleting an institution keeps its tickets.
+
+## 7. Tickets from the school platform (origin `PLATAFORMA`)
+
+The school platform (`*.kuiweb.com`) now opens tickets from its Support page. Full contract: `KUI-SISTEMA-WEB/BACKEND-SOPORTE-TICKETS.md`. Summary for the central:
+
+- New service-to-service routes, authenticated with `X-Service-Key` (secret shared with the platform backend; no CORS, never called from browsers):
+  - `POST /api/integracion/soporte/tickets` body `{institucionId, institucion, nombre, email, telefono, rol, usuarioId, pagina, categoria, prioridad, asunto, descripcion}` returns `201 Ticket`. Sets `origen = PLATAFORMA`, `estado = ABIERTO`, code from the same sequence.
+  - `GET /api/integracion/soporte/tickets?institucionId=` returns that institution's tickets, without messages.
+  - `GET /api/integracion/soporte/tickets/{codigo}?institucionId=` returns the ticket with non-internal messages. Ticket of another institution: `404`.
+  - `POST /api/integracion/soporte/tickets/{codigo}/mensajes` body `{institucionId, autor, mensaje}`: stores it with `de_cliente = true`, `interno = false`; if the ticket was `ESPERANDO_CLIENTE` it moves to `EN_PROCESO`.
+- New columns: `ticket.usuario_plataforma_id` bigint null, `ticket.rol` varchar(30) null, `ticket.pagina` varchar(200) null, `ticket_mensaje.de_cliente` boolean default false.
+- Admin `Ticket` JSON adds `rol`, `pagina` and, in each message, `deCliente`. The central UI already shows them.
+- New ticket alert: same email as landing tickets; optionally a WhatsApp notice to +51 992 915 126. A notification failure must not fail the creation.
+- Until the platform backend has its route, the platform front falls back to `POST /api/public/soporte/tickets`. Allow CORS on that public route for `https://*.kuiweb.com` and the Vercel test domains.

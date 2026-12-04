@@ -8,6 +8,7 @@ import {
   PrioridadTicket,
   UpdateTicketDTO,
   categoriaTicketLabel,
+  origenTicketLabel,
   estadoTicketLabel,
   prioridadTicketLabel,
   ticketsService,
@@ -112,12 +113,13 @@ export function DetalleTicket() {
             <div
               key={m.id}
               className={`rounded-2xl border p-4 sm:p-6 ${
-                m.interno ? 'bg-yellow-50 border-yellow-200' : 'bg-white border-gray-200'
+                m.interno ? 'bg-yellow-50 border-yellow-200' : m.deCliente ? 'bg-blue-50 border-blue-200' : 'bg-white border-gray-200'
               }`}
             >
               <p className="text-sm font-semibold text-gray-900 mb-2">
                 {m.autor}
                 {m.interno && ' · Nota interna'}
+                {m.deCliente && ' · Colegio'}
                 <span className="font-normal text-gray-500">
                   {' '}· {new Date(m.fecha).toLocaleString('es-PE')}
                 </span>
@@ -193,7 +195,9 @@ export function DetalleTicket() {
           <div className="bg-white rounded-2xl border border-gray-200 p-4 space-y-2 text-sm text-gray-700 break-words">
             <p><strong>Institución:</strong> {ticket.institucion || 'No indicada'}</p>
             <p><strong>Categoría:</strong> {categoriaTicketLabel[ticket.categoria]}</p>
-            <p><strong>Origen:</strong> {ticket.origen === 'LANDING' ? 'Web' : 'Central'}</p>
+            <p><strong>Origen:</strong> {origenTicketLabel[ticket.origen] ?? ticket.origen}</p>
+            {ticket.rol && <p><strong>Reporta:</strong> {ticket.nombre} ({ticket.rol})</p>}
+            {ticket.pagina && <p className="break-all"><strong>Pantalla:</strong> {ticket.pagina}</p>}
             {ticket.email && (
               <a
                 className="flex items-center gap-2 text-orange-700 py-1"
