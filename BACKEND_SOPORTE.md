@@ -145,3 +145,13 @@ The school platform (`*.kuiweb.com`) now opens tickets from its Support page. Fu
 - Admin `Ticket` JSON adds `rol`, `pagina` and, in each message, `deCliente`. The central UI already shows them.
 - New ticket alert: same email as landing tickets; optionally a WhatsApp notice to +51 992 915 126. A notification failure must not fail the creation.
 - Until the platform backend has its route, the platform front falls back to `POST /api/public/soporte/tickets`. Allow CORS on that public route for `https://*.kuiweb.com` and the Vercel test domains.
+
+### 7.1 Public route with platform data and reply notifications (04-dec)
+
+First real ticket `KUI-2026-000001` arrived through the public route with `origen = LANDING` and empty `institucionId`, `rol`, `pagina`, `usuarioPlataformaId`, because the platform backend route does not exist yet. The platform front now also sends `origen: "PLATAFORMA"`, `subdominio`, `institucionId`, `rol`, `usuarioPlataformaId` and `pagina` on `POST /api/public/soporte/tickets`.
+
+- Accept them only when `subdominio` resolves (same lookup as the license check) to an institution whose id equals `institucionId`. Then store `origen = PLATAFORMA`, `institucion_id`, official `institucion` name, `rol`, `pagina`, `usuario_plataforma_id`. Otherwise store as LANDING and ignore those fields.
+- Max lengths: `rol` 30, `pagina` 200, `subdominio` 63, `usuarioPlataformaId` 40.
+- Replies must reach the requester: every non-internal message and every status change emails the ticket `email` (subject `[CODE] Respuesta de soporte` / `[CODE] Tu ticket cambió a <estado>`, escaped text, link to `https://{subdominio}.kuiweb.com/admin/soporte` for PLATAFORMA tickets). For PLATAFORMA tickets also call the platform backend `POST /api/v1/internal/support/tickets/{codigo}/events` with `X-Service-Key` so it shows a bell notification. Notification failures must not fail the reply.
+
+Full detail: `KUI-SISTEMA-WEB/BACKEND-SOPORTE-TICKETS.md` sections 4 and 4.1.

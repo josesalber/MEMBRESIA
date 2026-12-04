@@ -8,7 +8,7 @@ export type OrigenTicket = 'LANDING' | 'CENTRAL' | 'PLATAFORMA';
 export const origenTicketLabel: Record<OrigenTicket, string> = {
   LANDING: 'Web (landing)',
   CENTRAL: 'Central',
-  PLATAFORMA: 'Plataforma del colegio',
+  PLATAFORMA: 'Plataforma (LMS)',
 };
 
 export const estadoTicketLabel: Record<EstadoTicket, string> = {
