@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { formatDate } from '../lib/date';
-import { Search, Edit, Power, Ban, Trash2, Building2, KeyRound } from 'lucide-react';
+import { Search, Edit, Power, Ban, Trash2, Building2, KeyRound, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   institucionesService,
@@ -211,6 +211,17 @@ export function Instituciones() {
                         >
                           <KeyRound size={18} />
                         </button>
+                        {institucion.subdominio && (
+                          <a
+                            href={`https://${institucion.subdominio}.kuiweb.com`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-3 md:p-2 hover:bg-gray-100 text-gray-600 rounded-lg transition-colors"
+                            title="Abrir web"
+                          >
+                            <ExternalLink size={18} />
+                          </a>
+                        )}
                         {institucion.estado !== 'ACTIVO' && (
                           <button
                             onClick={() =>
