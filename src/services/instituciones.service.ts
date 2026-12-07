@@ -29,6 +29,10 @@ export interface Institucion {
   fechaVencimiento: string;
   fechaCreacion: string;
   maxEstudiantes: number | null;
+  adminEmail?: string | null;
+  adminTempPassword?: string | null;
+  proveedorEmail?: string | null;
+  proveedorTempPassword?: string | null;
 }
 
 export interface CreateInstitucionDTO {

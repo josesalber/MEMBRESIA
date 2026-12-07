@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { formatDate } from '../lib/date';
-import { Search, Edit, Power, Ban, Trash2, Building2 } from 'lucide-react';
+import { Search, Edit, Power, Ban, Trash2, Building2, KeyRound } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   institucionesService,
@@ -11,6 +11,7 @@ import {
 } from '../services/instituciones.service';
 import { StatusBadge } from '../components/StatusBadge';
 import { ConfirmModal } from '../components/ConfirmModal';
+import { CredencialesModal } from '../components/CredencialesModal';
 import { Loader } from '../components/Loader';
 import { EmptyState } from '../components/EmptyState';
 import { getApiErrorMessage } from '../lib/apiError';
@@ -19,6 +20,7 @@ export function Instituciones() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
+  const [credenciales, setCredenciales] = useState<Institucion | null>(null);
   const [confirmModal, setConfirmModal] = useState<{
     isOpen: boolean;
     type: 'delete' | 'activate' | 'suspend' | null;
@@ -202,6 +204,13 @@ export function Instituciones() {
                         >
                           <Edit size={18} />
                         </button>
+                        <button
+                          onClick={() => setCredenciales(institucion)}
+                          className="p-3 md:p-2 hover:bg-orange-100 text-orange-600 rounded-lg transition-colors"
+                          title="Ver credenciales"
+                        >
+                          <KeyRound size={18} />
+                        </button>
                         {institucion.estado !== 'ACTIVO' && (
                           <button
                             onClick={() =>
@@ -254,6 +263,10 @@ export function Instituciones() {
           </div>
         )}
       </div>
+
+      {credenciales && (
+        <CredencialesModal institucion={credenciales} onClose={() => setCredenciales(null)} />
+      )}
 
       <ConfirmModal
         isOpen={confirmModal.isOpen}
